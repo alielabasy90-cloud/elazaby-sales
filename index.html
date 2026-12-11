@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10233f"><title>العزبي للموبايلات</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header><div><h1>العزبي للموبايلات</h1><p>نظام الإدارة والمبيعات</p></div><button id="logout" class="light hidden">تسجيل الخروج</button></header>
+  <main>
+    <section id="setupPanel" class="panel hidden"><h2>إعداد الاتصال بقاعدة البيانات</h2><p>انسخ القيم من Supabase والصقها هنا. المفتاح المطلوب هو Publishable فقط.</p><label>Project URL<input id="projectUrl" type="url" placeholder="https://your-project.supabase.co"></label><label>Publishable key<input id="publishableKey" type="text" placeholder="sb_publishable_..."></label><button id="saveConfig">حفظ الإعدادات</button><p id="setupMsg" class="msg"></p></section>
+    <section id="loginPanel" class="panel">
+      <h2>تسجيل دخول المدير</h2>
+      <label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" placeholder="البريد المستخدم عند إنشاء الحساب"></label>
+      <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور"></label>
+      <button id="login">دخول</button><p id="loginMsg" class="msg"></p>
+    </section>
+    <section id="appPanel" class="hidden">
+      <div class="welcome panel"><div><b id="who">مرحباً</b><p>لوحة المدير</p></div><span class="pill">متصل بقاعدة البيانات</span></div>
+      <nav><button class="tab active" data-tab="products">المخزون</button><button class="tab" data-tab="customers">العملاء</button></nav>
+      <section id="products" class="panel tabbody"><h2>إضافة منتج</h2><div class="formgrid"><label>اسم المنتج<input id="pname"></label><label>التصنيف<input id="pcat"></label><label>سعر الشراء<input id="pcost" type="number" min="0" step="0.01"></label><label>سعر البيع<input id="psale" type="number" min="0" step="0.01"></label><label>الكمية<input id="pqty" type="number" min="0" step="1" value="0"></label></div><button id="addProduct">حفظ المنتج</button><p id="productMsg" class="msg"></p><h2>المنتجات المسجلة</h2><div id="productList" class="list">جارٍ التحميل...</div></section>
+      <section id="customers" class="panel tabbody hidden"><h2>إضافة عميل</h2><div class="formgrid"><label>اسم العميل<input id="cname"></label><label>رقم الهاتف<input id="cphone" inputmode="tel"></label><label class="wide">العنوان<input id="caddress"></label></div><button id="addCustomer">حفظ العميل</button><p id="customerMsg" class="msg"></p><h2>العملاء المسجلون</h2><div id="customerList" class="list">جارٍ التحميل...</div></section>
+      <p class="footnote">نسخة أولية متصلة: تم تفعيل حفظ المنتجات والعملاء. باقي الشاشات (الفواتير والإصلاحات والتحويلات والتقارير) تحتاج استكمال الربط والاختبار قبل الاستخدام الفعلي.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body></html>
